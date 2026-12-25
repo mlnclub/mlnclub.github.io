@@ -36,18 +36,20 @@
     {%- comment -%}
       Announcement band, driven by `notice:` in _data/mln.yml. It renders on
       every page of the micro-site — most people arrive on a week page from a
-      Luma link, not on the landing page — and only while the build date is on
-      or before `expires`, so a stale notice can't outlive its news. It sits
+      Luma link, not on the landing page. With an `expires` it renders only
+      while the build date is on or before it, so a stale notice can't outlive
+      its news; without one (the hiatus) it stays until it is removed. It sits
       BELOW the sticky masthead and scrolls away with the page rather than
       pinning a second permanent band to the top of every screen.
     {%- endcomment -%}
     {%- assign notice = site.data.mln.notice -%}
     {%- assign build_day = site.time | date: "%Y-%m-%d" -%}
-    {%- if notice.text and notice.text != "" and build_day <= notice.expires -%}
+    {%- assign notice_until = notice.expires | default: build_day -%}
+    {%- if notice.text and notice.text != "" and build_day <= notice_until -%}
       <aside class="mln-notice-band" aria-label="Club announcement">
         <p class="mln-shell mln-notice">
-          <span class="mln-notice-tag">new</span>
-          <span>{{ notice.text }}</span>
+          <span class="mln-notice-tag">{{ notice.tag | default: "new" }}</span>
+          <span>{{ notice.text }}{% if notice.contact %} Contact <a href="mailto:{{ site.data.mln.contact_email }}">{{ site.data.mln.contact_email }}</a> if interested.{% endif %}</span>
         </p>
       </aside>
     {%- endif -%}

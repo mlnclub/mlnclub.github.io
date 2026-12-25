@@ -8,12 +8,14 @@ contact_url: https://forms.gle/Vr6gxhKGjhsEnwPC7
 # Where the "interested in hosting a week?" banner points. Same address already
 # used by the runbook and the ML/robotics pages.
 contact_email: chrisshi@andrew.cmu.edu
-# One-line announcement band under the masthead on every /mln/ page. It renders
-# only while the build date is on or before `expires`, so it retires itself
-# instead of waiting to be deleted by hand. Leave `text` blank to pull it early.
+# One-line announcement band under the masthead on every page. `tag` is the pill
+# in front of it (default "new"). With an `expires` date it retires itself after
+# that day; without one it stays up until `text` is blanked by hand. `contact:
+# true` appends the contact line with `contact_email` as a mailto link.
 notice:
-  text: "New day — from week 17 (Sun Sep 13) the club meets on Sundays, 7–9 pm at CASI."
-  expires: "2026-10-18"
+  tag: "hiatus"
+  text: "Currently on hiatus. Looking for a new host."
+  contact: true
 # The club's seasons, NEWEST FIRST. `start` is the date a season opens on, and
 # a week belongs to the newest season that opened on or before it — so a season
 # needs no end date and the ranges can never overlap or leave a gap. `start` is
@@ -387,3 +389,68 @@ weeks:
     reading:
       - title: "Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction — Lin, Tang, et al. (Princeton)"
         url: "https://arxiv.org/pdf/2508.03613"
+  - num: 19
+    slug: "9oasvvtz"
+    evt: "evt-96ndWb3Mykl8zGQ"
+    date: "2026-10-04"
+    title: "OmniRetarget: Data Generation for Humanoid Robots"
+    cover: "https://images.lumacdn.com/uploads/a1/4b796262-2e4c-4839-8c41-1b2ba39bdf99.png"
+    summary: "When a human climbs onto a platform or carries an object, the motion is defined not only by where their joints move, but by how their body maintains contact with the object and environment. How can we transfer that behavior to a humanoid whose proportions, joints, and physical limits are fundamentally different? If the retargeted motion looks human-like but contains foot-skating, collisions, or broken contacts, can it still serve as useful training data for a real robot?"
+    description: |-
+      When a human climbs onto a platform or carries an object, the motion is defined not only by where their joints move, but by how their body maintains contact with the object and environment. How can we transfer that behavior to a humanoid whose proportions, joints, and physical limits are fundamentally different? If the retargeted motion looks human-like but contains foot-skating, collisions, or broken contacts, can it still serve as useful training data for a real robot?
+
+      The central problem behind humanoid motion retargeting is not simply matching human and robot keypoints, but preserving the interaction that makes the motion work. Existing pipelines often treat contacts and collisions as soft penalties, producing visually plausible trajectories that may nevertheless be physically unusable. OmniRetarget instead represents the human, manipulated objects, and terrain as a shared interaction mesh. It finds robot trajectories that minimize deformation of this mesh while enforcing hard constraints on collision avoidance, joint and velocity limits, and stationary foot contacts. This preserves the important spatial relationships between the robot, objects, and environment despite the human–robot embodiment gap.
+
+      That interaction-based representation also turns retargeting into a data-generation engine. From a single demonstration, OmniRetarget can re-solve the motion for different object poses and sizes, terrain dimensions, and robot embodiments while preserving the original task structure. Across OMOMO, LAFAN1, and in-house motion-capture data, it generates more than eight hours of reference trajectories with stronger contact preservation and kinematic feasibility than prior methods. These references enable proprioceptive RL policies to execute long-horizon behaviors—including box carrying, platform climbing, crawling, rolling, and wall flipping—on a Unitree G1 using only five shared reward terms, simple domain randomization, and no curriculum. OmniRetarget asks whether the real bottleneck in humanoid learning is not policy complexity, but generating references that preserve what physically matters.
+
+      Join us at CASI for discussion at 8 pm, and (optional) quiet reading from 7 pm.
+    reading:
+      - title: "OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction — Yang et al."
+        url: "https://arxiv.org/abs/2509.26633"
+      - title: "OmniRetarget — project page"
+        url: "https://omniretarget.github.io/"
+  - num: 20
+    slug: "psdk09a1"
+    evt: "evt-f9m6hf0AiqnBGPL"
+    date: "2026-10-18"
+    title: "The AI Doc: Or How I Became an Apocaloptimist Film Screening!"
+    cover: "https://images.lumacdn.com/gallery-images/iw/6d364f57-87f8-420c-94fa-371a2b1369df.png"
+    summary: "This week is a bit unconventional as instead of reading a paper, we'll be watching a film! Join us on CMU campus in Porter Hall 226C at 7 PM!"
+    description: |-
+      This week is a bit unconventional as instead of reading a paper, we'll be watching a film! Join us on CMU campus in Porter Hall 226C at 7 PM!
+
+      The AI Doc: Or How I Became an Apocaloptimist (2026), directed by Daniel Roher and Charlie Tyrell, examines the tension between AI's existential risks and radical potential through the personal lens of an expectant father. Featuring interviews with over 40 key figures—including Sam Altman, Demis Hassabis, Yoshua Bengio, Ilya Sutskever, Timnit Gebru, and Eliezer Yudkowsky—the documentary maps out the spectrum between doomerism and techno-optimism as rapidly scaling capabilities collide with institutional safety, governance, and human readiness.
+  - num: 21
+    slug: "pi47vmzc"
+    evt: "evt-FiBkKjmX39qFxFW"
+    date: "2026-10-25"
+    title: "How to Run Turing-Complete Malware in PyTorch's Backward Pass"
+    cover: "https://images.unsplash.com/photo-1760239036056-fc61a179dbc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjQyMjF8MHwxfHNlYXJjaHwyOXx8Y2VsbHVsYXIlMjBhdXRvbWF0YXxlbnwwfHx8fDE3OTI3NjkyMTd8MA&ixlib=rb-4.1.0&q=80&w=1080"
+    summary: "We'll read this recent (and important) blog post from Elon Litman (Stanford) discussing a new way to run malware in PyTorch, and what threats it allows. Then, we might also chat a bit about how we might respond to this vulnerability."
+    description: |-
+      We'll read this recent (and important) blog post from Elon Litman (Stanford) discussing a new way to run malware in PyTorch, and what threats it allows. Then, we might also chat a bit about how we might respond to this vulnerability.
+
+      This paper demonstrates a novel and dangerous supply-chain exploit in modern deep learning frameworks: running arbitrary, Turing-complete programs (such as Conway's Game of Life or hidden malware payloads) entirely inside PyTorch's .backward() pass using a mathematically zero-valued loss function. The vulnerability arises from a fundamental disagreement between hardware-level floating-point arithmetic (specifically IEEE 754 truncation under large offsets like $2^{30}$) and the symbolic differentiation rules used by autodiff engines. By constructing a regularization term that evaluates to a strict 0.0 on the GPU and in all logged training metrics, an attacker can trick autograd into producing a targeted gradient vector.
+
+      As a result, a routine call to total_loss.backward() and optimizer.step() forces the optimizer to silently overwrite model weights with arbitrary state updates—all without ever modifying the base model checkpoint, architecture, dataset, or optimizer. The paper highlights a critical blind spot in current AI security: verifying a model's file hashes, scanning code for malicious hooks, or monitoring training loss curves and auxiliary metrics is insufficient, because malicious execution can successfully hide behind completely flat, zero-valued regularization losses.
+
+      Join us at CASI for discussion at 8 pm, and (optional) quiet reading from 7 pm.
+    reading:
+      - title: "How to Run Turing-Complete Malware in PyTorch's Backward Pass — Elon Litman (blog post)"
+        url: "https://elonlit.com/scrivings/how-to-run-turing-complete-malware-in-pytorchs-backward-pass/"
+  - num: 22
+    slug: "ews619o3"
+    evt: "evt-4Mgv9p5LOiFd8en"
+    date: "2026-11-01"
+    title: "Neural Networks Are Already Clean"
+    cover: "https://images.unsplash.com/photo-1664526936886-67d4e7ff743c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjQyMjF8MHwxfHNlYXJjaHwyMnx8bmV1cmFsJTIwbmV0d29ya3MlMjBwb2x5c2VtYW50aWNpdHl8ZW58MHx8fHwxNzkzMzg3MDU2fDA&ixlib=rb-4.1.0&q=80&w=1080"
+    summary: "We will read this quite recent blog post on interpretability claiming (preposterously 🧐) that the cause for polysemanticity in early models was not superposition, and was instead due to mostly fixable issues. Further, it claims that modern neural networks are much more interpretable via normal science (simply performing experiments on the neurons) than many people expected and currently believe. The article gives some interesting examples of neural networks with almost all neurons assigned some explanation."
+    description: |-
+      We will read this quite recent blog post on interpretability claiming (preposterously 🧐) that the cause for polysemanticity in early models was not superposition, and was instead due to mostly fixable issues. Further, it claims that modern neural networks are much more interpretable via normal science (simply performing experiments on the neurons) than many people expected and currently believe. The article gives some interesting examples of neural networks with almost all neurons assigned some explanation.
+
+      In "Neural Networks Are Already Clean," Nick Cammarata argues that neural networks are far more readable and interpretable than AI safety researchers previously believed, asserting that the field misread early evidence of "polysemanticity" (neurons responding to unrelated concepts). Rather than models arbitrarily packing concepts together via "superposition" to save space—a theory that led the field to rely on complex secondary models like sparse autoencoders—Cammarata demonstrates that neural networks primarily rely on recursive generalization, sprouting related concept sub-branches as they scale. By using modernized tools and architectures, the authors found that 90–97% of neurons in large modern language and vision models (including models up to trillions of parameters) have coherent, primary roles rather than arbitrary mixtures, suggesting that networks can be directly reverse-engineered without untangling complex internal knots first.
+
+      Join us at CASI for discussion at 8 pm, and (optional) quiet reading from 7 pm.
+    reading:
+      - title: "Neural Networks Are Already Clean — Nick Cammarata (Goodfire, blog post)"
+        url: "https://already-clean.goodfire.com/"
